@@ -867,3 +867,184 @@ footer {
     padding-right: 8px;
   }
 }
+
+
+/* =================================
+   WELCOME SCREEN — KEDAI SALMA
+================================= */
+
+.welcome-new {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 35px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  background: linear-gradient(160deg, #dcecff, #edf5fc 65%, #d9eaff);
+  overflow: hidden;
+}
+
+.welcome-new .sky {
+  z-index: 0;
+}
+
+.welcome-brand {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.welcome-avatar {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 12px;
+  padding: 5px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 5px 20px #789dc522;
+  overflow: hidden;
+}
+
+.welcome-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.welcome-brand h1 {
+  margin: 5px 0;
+  color: #54799f;
+  font-size: clamp(30px, 8vw, 39px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.welcome-cloud-card {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  width: min(100%, 440px);
+  padding: 35px 25px 32px;
+  text-align: center;
+}
+
+/* Dasar awan putih */
+
+.welcome-cloud-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 25px 0 20px;
+  background: #fff;
+  border-radius: 42px;
+  box-shadow:
+    0 -20px 0 -3px #fff,
+    35px -12px 0 -3px #fff,
+    -35px -12px 0 -3px #fff,
+    20px 15px 0 0 #fff,
+    -20px 15px 0 0 #fff,
+    0 12px 28px #789dc51c;
+}
+
+.welcome-peep {
+  color: #79a3ce;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  margin: 0 0 18px;
+}
+
+.welcome-description {
+  max-width: 340px;
+  margin: 0 auto 18px;
+  color: #637b95;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.welcome-highlight {
+  display: inline-block;
+  background: #e7f1fc;
+  color: #648bb5;
+  border-radius: 30px;
+  padding: 10px 15px;
+  margin: 0 auto 22px;
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 700;
+}
+
+.welcome-sign {
+  color: #7197bd;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 20px;
+}
+
+.welcome-cloud-card button {
+  width: min(100%, 250px);
+  padding: 15px 20px;
+  border-radius: 40px;
+  background: #8eb5dc;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 5px 0 #739bc3;
+  transition: .2s ease;
+}
+
+.welcome-cloud-card button:hover {
+  background: #7fa9d2;
+  transform: translateY(-2px);
+}
+
+.welcome-cloud-card button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #739bc3;
+}
+
+.welcome-bottom {
+  position: relative;
+  z-index: 1;
+  color: #8ba9c8;
+  font-size: 12px;
+  letter-spacing: .5px;
+  margin: 0;
+}
+
+/* HP KECIL */
+
+@media (max-width: 380px) {
+  .welcome-new {
+    padding: 25px 17px;
+    gap: 15px;
+  }
+
+  .welcome-avatar {
+    width: 94px;
+    height: 94px;
+  }
+
+  .welcome-cloud-card {
+    padding: 30px 20px;
+  }
+
+  .welcome-description {
+    font-size: 14px;
+  }
+
+  .welcome-peep {
+    font-size: 17px;
+  }
+
+  .welcome-sign {
+    font-size: 15px;
+  }
+}
+
