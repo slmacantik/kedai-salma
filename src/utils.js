@@ -1,21 +1,66 @@
-export const ADMIN_WA = '62895622903587' // 0895622903587
-export const OPEN_HOUR = 7
-export const CLOSE_HOUR = 22
-export const TESTIMONI_URL = 'https://t.me/slmaarchive'
-export const BIO = 'ਏਓ :  “ OPUS. 212 ” — ℒady. The fastidious fairy behind the focal point shrewdly highlights her fragile highlights and the quiet'
+import { OPEN_HOUR, CLOSE_HOUR, VOUCHERS, ADMIN_WA } from './data/config.js'
 
-export const PAYMENTS = [
-{ id: 'DANA', label: 'DANA', number: '08 95 6183 45140' },
-{ id: 'ShopeePay', label: 'ShopeePay (SPay)', number: '08 95 62 29 03587' },
-{ id: 'GoPay', label: 'GoPay', number: '08 95 62 29 03587' },
-{ id: 'QRIS', label: 'QRIS' },
-]
+export const rupiah = (n) =>
+'Rp' + Number(n).toLocaleString('id-ID')
 
-export const VOUCHER_DISCOUNT = 2000
+export const asset = (file) =>
+${import.meta.env.BASE_URL}${file}
 
-export const VOUCHERS = {
-Monday: ['SALMA2K', 'Senin'],
-Wednesday: ['CLOUD2K', 'Rabu'],
-Friday: ['FAKIH2K', 'Jumat'],
-Sunday: ['SWEET2K', 'Minggu'],
+export const waLink = (text = '') =>
+https://wa.me/${ADMIN_WA} +
+(text ? ?text=${encodeURIComponent(text)} : '')
+
+const wib = (date, options) =>
+new Intl.DateTimeFormat('en-US', {
+timeZone: 'Asia/Jakarta',
+...options,
+}).format(date)
+
+export const isOpen = (date) => {
+const hour = Number(wib(date, {
+hour: '2-digit',
+hourCycle: 'h23',
+}))
+
+return hour >= OPEN_HOUR && hour < CLOSE_HOUR
 }
+
+export function getDailyVoucher(date = new Date()) {
+const day = wib(date, { weekday: 'long' })
+const voucher = VOUCHERS[day]
+
+return voucher
+? { code: voucher[0], day: voucher[1] }
+: null
+}
+
+export function voucherError(code, eligible, now) {
+if (!eligible) return 'Paket ini tidak bisa memakai voucher.'
+
+const day = Object.keys(VOUCHERS).find(
+(key) => VOUCHERS[key][0] === code
+)
+
+if (!day) return 'Kode voucher salah.'
+
+if (day !== wib(now, { weekday: 'long' })) {
+return Kode ${code} hanya berlaku hari ${VOUCHERS[day][1]} (WIB).
+}
+
+return ''
+}
+
+export function orderId(date) {
+const ymd = new Intl.DateTimeFormat('en-CA', {
+timeZone: 'Asia/Jakarta',
+}).format(date).replaceAll('-', '')
+
+return KS-${ymd}-${Math.random()   .toString(36)   .slice(2, 6)   .toUpperCase()}
+}
+
+export const tanggal = (date) =>
+new Intl.DateTimeFormat('id-ID', {
+timeZone: 'Asia/Jakarta',
+dateStyle: 'long',
+timeStyle: 'short',
+}).format(date) + ' WIB'
