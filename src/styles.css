@@ -2,7 +2,7 @@
 :root {
   font-family: Arial, sans-serif;
   color: #294766;
-  background: #edf5fc;
+  background: #dceeff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 
@@ -22,6 +22,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 20px;
+  min-width: 320px;
 }
 
 body {
@@ -31,13 +32,14 @@ body {
   background-color: #dceeff;
   background-image: repeating-linear-gradient(
     90deg,
-    transparent 0px,
+    transparent 0,
     transparent 17px,
     #ffffff 17px,
     #ffffff 18px,
     transparent 18px,
     transparent 36px
   );
+  background-attachment: fixed;
   padding-bottom: 100px;
 }
 
@@ -122,7 +124,9 @@ header {
   scroll-margin-top: 20px;
 }
 
-/* LATAR DAN AWAN */
+/* ================================
+   BACKGROUND DAN AWAN
+================================ */
 
 .sky {
   position: fixed;
@@ -194,7 +198,9 @@ header {
   transform: scale(.7);
 }
 
-/* HALAMAN PEMBUKA */
+/* ================================
+   WELCOME SCREEN
+================================ */
 
 .welcome {
   min-height: 100vh;
@@ -206,45 +212,155 @@ header {
   overflow: hidden;
 }
 
-.hello {
-  width: min(100%, 390px);
-  height: auto;
-  min-height: unset;
-  margin: auto;
-  padding: 30px 22px;
-  border: 1px solid var(--line);
-  border-radius: 26px;
-  background: #ffffffed;
-  box-shadow: 0 12px 40px #29476618;
+.welcome-new {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 35px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  background: transparent;
+  overflow: hidden;
 }
 
-.hello h1 {
-  font-size: clamp(34px, 8vw, 48px);
-  margin: 8px 0;
+.welcome-new .sky {
+  z-index: 0;
 }
 
-.welcome-label {
-  letter-spacing: 2px;
-  font-size: 11px;
-  color: var(--muted);
+.welcome-cloud-card {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  width: min(100%, 370px);
+  padding: 30px 25px 28px;
+  text-align: center;
 }
 
-.welcome-tagline {
+/* Kartu putih berbentuk awan */
+
+.welcome-cloud-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 35px 0 18px;
+  background: #fff;
+  border-radius: 38px;
+  box-shadow:
+    0 -20px 0 -4px #fff,
+    35px -12px 0 -3px #fff,
+    -35px -12px 0 -3px #fff,
+    20px 12px 0 0 #fff,
+    -20px 12px 0 0 #fff,
+    0 12px 30px #789dc522;
+}
+
+/* Foto profil menyatu dengan kartu */
+
+.welcome-avatar {
+  width: 100px;
+  height: 100px;
+  padding: 4px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #eaf3fc;
+  border: 4px solid white;
+  box-shadow: 0 4px 15px #789dc522;
+  overflow: hidden;
+}
+
+.welcome-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.welcome-brand {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.welcome-brand h1 {
+  color: #54799f;
+  font-size: 29px;
+  font-weight: 800;
+  margin: 5px 0 15px;
+  letter-spacing: -.5px;
+}
+
+.welcome-peep {
+  color: #79a3ce;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  margin: 0 0 17px;
+}
+
+.welcome-description {
+  max-width: 310px;
+  margin: 0 auto 16px;
+  color: #637b95;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.welcome-highlight {
+  display: inline-block;
+  background: #e7f1fc;
+  color: #648bb5;
+  border-radius: 25px;
+  padding: 9px 13px;
+  margin: 0 auto 17px;
+  font-size: 12px;
+  line-height: 1.6;
   font-weight: 700;
 }
 
-.welcome-description,
-.welcome-footer {
-  color: var(--muted);
-  font-size: 14px;
+.welcome-sign {
+  color: #7197bd;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 18px;
 }
 
-.hello button {
-  margin: 16px 0;
-  min-width: 160px;
+.welcome-cloud-card button {
+  width: min(100%, 230px);
+  padding: 14px 18px;
+  border-radius: 40px;
+  background: #8eb5dc;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 4px 0 #739bc3;
+  transition: .2s ease;
 }
 
-/* KONTEN UTAMA */
+.welcome-cloud-card button:hover {
+  background: #7fa9d2;
+  transform: translateY(-2px);
+}
+
+.welcome-cloud-card button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #739bc3;
+}
+
+.welcome-bottom {
+  position: relative;
+  z-index: 1;
+  color: #8ba9c8;
+  font-size: 12px;
+  letter-spacing: .5px;
+  margin: 0;
+}
+
+/* ================================
+   KONTEN UTAMA
+================================ */
 
 .page {
   max-width: 900px;
@@ -265,7 +381,9 @@ header {
   text-align: center;
 }
 
-/* PROFIL */
+/* ================================
+   PROFIL HOME
+================================ */
 
 .profile {
   text-align: center;
@@ -332,7 +450,9 @@ header {
   background: #fbeaea;
 }
 
-/* NAVIGASI BAWAH */
+/* ================================
+   NAVIGASI BAWAH
+================================ */
 
 .bottom-nav {
   position: fixed !important;
@@ -383,7 +503,9 @@ header {
   color: var(--blue);
 }
 
-/* PROMO VOUCHER */
+/* ================================
+   PROMO VOUCHER
+================================ */
 
 .promo-banner {
   background: #ffffffed;
@@ -457,7 +579,9 @@ header {
   font-size: 24px;
 }
 
-/* KATALOG */
+/* ================================
+   KATALOG
+================================ */
 
 #katalog > h2 {
   margin: 25px 0 14px;
@@ -516,7 +640,9 @@ header {
   text-align: left;
 }
 
-/* MODAL CHECKOUT */
+/* ================================
+   MODAL CHECKOUT
+================================ */
 
 .order-modal-backdrop {
   position: fixed;
@@ -773,7 +899,9 @@ fieldset legend {
   margin-top: 15px;
 }
 
-/* GARANSI DAN BANTUAN */
+/* ================================
+   GARANSI DAN BANTUAN
+================================ */
 
 .warranty-section {
   scroll-margin-top: 18px;
@@ -799,7 +927,9 @@ fieldset legend {
   line-height: 1.6;
 }
 
-/* LOYALTY DAN FOOTER */
+/* ================================
+   LOYALTY DAN FOOTER
+================================ */
 
 .loyalty {
   width: min(100%, 430px);
@@ -826,7 +956,9 @@ footer {
   padding: 25px 10px 15px;
 }
 
-/* TABLET DAN DESKTOP */
+/* ================================
+   RESPONSIVE
+================================ */
 
 @media (min-width: 650px) {
   .grid {
@@ -837,8 +969,6 @@ footer {
     height: 120px;
   }
 }
-
-/* HP KECIL */
 
 @media (max-width: 380px) {
   .bottom-nav a {
@@ -858,193 +988,56 @@ footer {
     font-size: 9px;
   }
 
-  .hello {
-    padding: 26px 18px;
-  }
-
   .order-modal-backdrop {
     padding-left: 8px;
     padding-right: 8px;
   }
-}
 
-
-/* =================================
-   WELCOME SCREEN — KEDAI SALMA
-================================= */
-
-.welcome-new {
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 35px 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 22px;
-  background: linear-gradient(160deg, #dcecff, #edf5fc 65%, #d9eaff);
-  overflow: hidden;
-}
-
-.welcome-new .sky {
-  z-index: 0;
-}
-
-.welcome-brand {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  text-align: center;
-  margin-bottom: 5px;
-}
-
-.welcome-avatar {
-  width: 112px;
-  height: 112px;
-  margin: 0 auto 12px;
-  padding: 5px;
-  border-radius: 50%;
-  background: white;
-  box-shadow: 0 5px 20px #789dc522;
-  overflow: hidden;
-}
-
-.welcome-avatar img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.welcome-brand h1 {
-  margin: 5px 0;
-  color: #54799f;
-  font-size: clamp(30px, 8vw, 39px);
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-
-.welcome-cloud-card {
-  position: relative;
-  isolation: isolate;
-  z-index: 1;
-  width: min(100%, 440px);
-  padding: 35px 25px 32px;
-  text-align: center;
-}
-
-/* Dasar awan putih */
-
-.welcome-cloud-card::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 25px 0 20px;
-  background: #fff;
-  border-radius: 42px;
-  box-shadow:
-    0 -20px 0 -3px #fff,
-    35px -12px 0 -3px #fff,
-    -35px -12px 0 -3px #fff,
-    20px 15px 0 0 #fff,
-    -20px 15px 0 0 #fff,
-    0 12px 28px #789dc51c;
-}
-
-.welcome-peep {
-  color: #79a3ce;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: .5px;
-  margin: 0 0 18px;
-}
-
-.welcome-description {
-  max-width: 340px;
-  margin: 0 auto 18px;
-  color: #637b95;
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-.welcome-highlight {
-  display: inline-block;
-  background: #e7f1fc;
-  color: #648bb5;
-  border-radius: 30px;
-  padding: 10px 15px;
-  margin: 0 auto 22px;
-  font-size: 13px;
-  line-height: 1.6;
-  font-weight: 700;
-}
-
-.welcome-sign {
-  color: #7197bd;
-  font-size: 17px;
-  font-weight: 700;
-  margin: 0 0 20px;
-}
-
-.welcome-cloud-card button {
-  width: min(100%, 250px);
-  padding: 15px 20px;
-  border-radius: 40px;
-  background: #8eb5dc;
-  color: white;
-  font-size: 16px;
-  font-weight: 700;
-  box-shadow: 0 5px 0 #739bc3;
-  transition: .2s ease;
-}
-
-.welcome-cloud-card button:hover {
-  background: #7fa9d2;
-  transform: translateY(-2px);
-}
-
-.welcome-cloud-card button:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 #739bc3;
-}
-
-.welcome-bottom {
-  position: relative;
-  z-index: 1;
-  color: #8ba9c8;
-  font-size: 12px;
-  letter-spacing: .5px;
-  margin: 0;
-}
-
-/* HP KECIL */
-
-@media (max-width: 380px) {
   .welcome-new {
     padding: 25px 17px;
-    gap: 15px;
-  }
-
-  .welcome-avatar {
-    width: 94px;
-    height: 94px;
+    gap: 12px;
   }
 
   .welcome-cloud-card {
-    padding: 30px 20px;
+    width: min(100%, 340px);
+    padding: 25px 20px;
+  }
+
+  .welcome-avatar {
+    width: 88px;
+    height: 88px;
+  }
+
+  .welcome-brand h1 {
+    font-size: 26px;
   }
 
   .welcome-description {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .welcome-peep {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .welcome-sign {
-    font-size: 15px;
+    font-size: 14px;
   }
 }
 
+/* Background welcome tetap sama dengan Home */
+
+body:has(.welcome-new) {
+  padding-bottom: 0;
+  background-color: #dceeff;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 17px,
+    #ffffff 17px,
+    #ffffff 18px,
+    transparent 18px,
+    transparent 36px
+  );
+  background-attachment: fixed;
+}
