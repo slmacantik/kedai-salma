@@ -1104,3 +1104,40 @@ body:has(.welcome-new) {
     scroll-behavior: auto;
   }
 }
+
+
+/* CATATAN PRODUK DI CHECKOUT */
+
+.product-notes {
+  background: #f5f9fd;
+  border: 1px solid #d5e4f2;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  color: #526e89;
+}
+
+.product-notes > strong {
+  display: block;
+  color: #54799f;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.product-notes p {
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 7px 0;
+}
+
+.order-modal-content .warranty-note {
+  background: #edf5fc;
+  border: 1px solid #d5e4f2;
+  color: #526e89;
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 12px 0;
+}
+
