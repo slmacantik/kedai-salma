@@ -1,4 +1,3 @@
-
 :root {
   font-family: Arial, sans-serif;
   color: #294766;
@@ -21,7 +20,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 20px;
+  scroll-padding-top: 105px;
   min-width: 320px;
 }
 
@@ -40,7 +39,7 @@ body {
     transparent 36px
   );
   background-attachment: fixed;
-  padding-bottom: 100px;
+  padding-bottom: 30px;
 }
 
 button,
@@ -121,7 +120,7 @@ h2 {
 
 section,
 header {
-  scroll-margin-top: 20px;
+  scroll-margin-top: 105px;
 }
 
 /* BACKGROUND DAN AWAN */
@@ -211,81 +210,64 @@ header {
 .welcome-new {
   min-height: 100vh;
   min-height: 100svh;
-  padding: 35px 20px;
+  padding: 30px 16px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 0;
+  gap: 12px;
   background: transparent;
   overflow: hidden;
   isolation: isolate;
 }
 
-/* KARTU AWAN UTAMA */
-
-.welcome-new::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: min(310px, calc(100% - 64px));
-  height: min(510px, calc(100svh - 90px));
-  min-height: 430px;
-  background: #fff;
-  border-radius: 45px;
-  box-shadow: 0 12px 30px #789dc522;
-  pointer-events: none;
-}
-
-/* LAPISAN AWAN DI ATAS KARTU */
-
-.welcome-new::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: calc(50% - min(255px, (100svh - 90px) / 2));
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(310px, calc(100% - 64px));
-  height: 45px;
-  background:
-    radial-gradient(circle at 22% 65%, #fff 0 24px, transparent 25px),
-    radial-gradient(circle at 48% 35%, #fff 0 34px, transparent 35px),
-    radial-gradient(circle at 75% 60%, #fff 0 27px, transparent 28px);
-  pointer-events: none;
-}
-
 .welcome-new .sky {
-  z-index: -2;
+  z-index: -1;
 }
 
-/* PROFIL */
+/* SATU KARTU WELCOME */
 
-.welcome-brand {
+.welcome-cloud-card {
   position: relative;
   z-index: 1;
-  width: min(100%, 310px);
+  width: min(100%, 340px);
+  padding: 28px 25px 25px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  margin: 0;
-  padding-top: 22px;
-  background: transparent;
-  box-shadow: none;
+  background: #fff;
   border: 0;
+  border-radius: 42px;
+  box-shadow: 0 12px 30px #789dc522;
 }
+
+.welcome-cloud-card::before,
+.welcome-cloud-card::after {
+  display: none !important;
+  content: none !important;
+}
+
+.welcome-cloud-card > * {
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+/* AVATAR WELCOME */
 
 .welcome-avatar {
   width: 100px;
   height: 100px;
   padding: 4px;
-  margin: 0 auto 10px;
+  margin: 0 auto 9px;
   border-radius: 50%;
   background: #eaf3fc;
   border: 4px solid white;
   box-shadow: 0 4px 15px #789dc522;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .welcome-avatar img {
@@ -296,98 +278,120 @@ header {
   border-radius: 50%;
 }
 
-.welcome-brand h1 {
+.welcome-title {
+  width: 100%;
   color: #54799f;
   font-size: 27px;
   font-weight: 800;
-  margin: 5px 0 18px;
+  margin: 5px 0 15px;
   letter-spacing: -.5px;
-}
-
-/* ISI WELCOME */
-
-.welcome-cloud-card {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 310px);
-  padding: 0 22px 22px;
-  margin: 0;
   text-align: center;
-  background: transparent !important;
-  box-shadow: none !important;
-  border: 0 !important;
-}
-
-.welcome-cloud-card::before,
-.welcome-cloud-card::after {
-  content: none !important;
-  display: none !important;
 }
 
 .welcome-peep {
+  width: 100%;
   color: #79a3ce;
   font-size: 17px;
   font-weight: 800;
   letter-spacing: .5px;
-  margin: 0 0 13px;
+  margin: 0 0 12px;
+  text-align: center;
 }
 
 .welcome-description {
+  width: 100%;
   max-width: 270px;
-  margin: 0 auto 14px;
+  margin: 0 auto 13px;
   color: #637b95;
   font-size: 13px;
   line-height: 1.8;
+  text-align: center;
 }
 
 .welcome-highlight {
+  max-width: 100%;
   display: inline-block;
   background: #e7f1fc;
   color: #648bb5;
   border-radius: 25px;
   padding: 8px 12px;
-  margin: 0 auto 14px;
+  margin: 0 auto 13px;
   font-size: 11px;
   line-height: 1.6;
   font-weight: 700;
+  text-align: center;
 }
 
 .welcome-sign {
+  width: 100%;
   color: #7197bd;
   font-size: 14px;
   font-weight: 700;
-  margin: 0 0 16px;
+  margin: 0 0 17px;
+  text-align: center;
 }
 
-.welcome-cloud-card button {
-  width: min(100%, 220px);
-  padding: 13px 18px;
-  border-radius: 40px;
-  background: #8eb5dc;
-  color: white;
-  font-size: 14px;
-  font-weight: 700;
-  box-shadow: 0 4px 0 #739bc3;
-  transition: .2s ease;
+/* LOADING KOTAK-KOTAK */
+
+.welcome-loading {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0 auto;
 }
 
-.welcome-cloud-card button:hover {
-  background: #7fa9d2;
-  transform: translateY(-2px);
+.loading-squares {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  margin: 0 auto 9px;
 }
 
-.welcome-cloud-card button:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 #739bc3;
+.loading-squares span {
+  display: block;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  background: #dceaf8;
+  animation: squareLoading 1.2s ease-in-out infinite;
+}
+
+@keyframes squareLoading {
+  0%,
+  100% {
+    background: #dceaf8;
+    transform: translateY(0);
+  }
+
+  50% {
+    background: #79a9d5;
+    transform: translateY(-4px);
+  }
+}
+
+.welcome-loading p {
+  width: 100%;
+  color: #8ba9c8;
+  font-size: 10px;
+  letter-spacing: .4px;
+  margin: 0;
+  text-align: center;
 }
 
 .welcome-bottom {
   position: relative;
   z-index: 1;
+  width: 100%;
   color: #8ba9c8;
   font-size: 12px;
   letter-spacing: .5px;
-  margin: 12px 0 0;
+  margin: 0;
+  text-align: center;
 }
 
 /* KONTEN UTAMA */
@@ -395,7 +399,7 @@ header {
 .page {
   max-width: 900px;
   margin: auto;
-  padding: 22px 16px 110px;
+  padding: 22px 16px 40px;
 }
 
 .panel {
@@ -478,55 +482,68 @@ header {
   background: #fbeaea;
 }
 
-/* NAVIGASI BAWAH */
+/* NAVIGASI ATAS */
 
-.bottom-nav {
-  position: fixed !important;
-  z-index: 100;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(100%, 900px);
-  min-height: 68px;
-  padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  min-height: 66px;
+  padding: 9px 10px;
+  margin: 12px 0 18px;
   display: flex;
-  justify-content: space-around;
+  justify-content: flex-start;
   align-items: center;
-  gap: 2px;
+  gap: 7px;
+  overflow-x: auto;
+  overflow-y: hidden;
   background: #ffffffed;
   border: 1px solid var(--line);
-  border-bottom: 0;
-  border-radius: 17px 17px 0 0;
-  box-shadow: 0 -5px 22px #29476615;
+  border-radius: 17px;
+  box-shadow: 0 5px 20px #29476612;
   backdrop-filter: blur(12px);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
 
-.bottom-nav a {
-  flex: 1;
-  min-width: 0;
+.top-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.top-nav a {
+  flex: 0 0 auto;
+  min-width: 65px;
+  min-height: 47px;
+  padding: 6px 11px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  color: var(--ink);
+  gap: 3px;
+  color: #6e8297;
   text-decoration: none;
+  border-radius: 12px;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 700;
+  transition: .2s ease;
 }
 
-.bottom-nav svg {
-  width: 21px;
-  height: 21px;
+.top-nav a:hover,
+.top-nav a:focus-visible {
+  color: #477eaf;
+  background: #e7f1fc;
+  outline: none;
+}
+
+.top-nav svg {
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.bottom-nav a:active {
-  color: var(--blue);
 }
 
 /* PROMO VOUCHER */
@@ -566,7 +583,7 @@ header {
 .promo-overlay {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 120;
   display: grid;
   place-items: center;
   padding: 20px;
@@ -900,7 +917,7 @@ fieldset legend {
 .qris-zoom {
   position: fixed;
   inset: 0;
-  z-index: 120;
+  z-index: 130;
   background: #17283dcc;
   display: grid;
   place-items: center;
@@ -922,7 +939,7 @@ fieldset legend {
 /* GARANSI DAN BANTUAN */
 
 .warranty-section {
-  scroll-margin-top: 18px;
+  scroll-margin-top: 105px;
 }
 
 .form-intro {
@@ -982,18 +999,13 @@ footer {
   .card .logo {
     height: 120px;
   }
+
+  .top-nav {
+    justify-content: center;
+  }
 }
 
 @media (max-width: 380px) {
-  .bottom-nav a {
-    font-size: 9px;
-  }
-
-  .bottom-nav svg {
-    width: 19px;
-    height: 19px;
-  }
-
   .card {
     padding: 9px;
   }
@@ -1011,18 +1023,9 @@ footer {
     padding: 20px 12px;
   }
 
-  .welcome-new::before {
-    width: min(290px, calc(100% - 56px));
-    height: min(490px, calc(100svh - 70px));
-  }
-
-  .welcome-brand {
-    width: min(100%, 290px);
-  }
-
   .welcome-cloud-card {
-    width: min(100%, 290px);
-    padding: 0 18px 18px;
+    width: min(100%, 320px);
+    padding: 24px 19px 22px;
   }
 
   .welcome-avatar {
@@ -1030,7 +1033,7 @@ footer {
     height: 88px;
   }
 
-  .welcome-brand h1 {
+  .welcome-title {
     font-size: 25px;
   }
 
@@ -1044,6 +1047,31 @@ footer {
 
   .welcome-sign {
     font-size: 13px;
+  }
+
+  .loading-squares {
+    gap: 4px;
+  }
+
+  .loading-squares span {
+    width: 15px;
+    height: 15px;
+  }
+
+  .top-nav {
+    padding: 7px;
+    gap: 4px;
+  }
+
+  .top-nav a {
+    min-width: 61px;
+    padding: 6px 8px;
+    font-size: 9px;
+  }
+
+  .top-nav svg {
+    width: 19px;
+    height: 19px;
   }
 }
 
@@ -1062,4 +1090,17 @@ body:has(.welcome-new) {
     transparent 36px
   );
   background-attachment: fixed;
+}
+
+/* AKSESIBILITAS ANIMASI */
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-squares span {
+    animation: none;
+    background: #8eb5dc;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
 }
