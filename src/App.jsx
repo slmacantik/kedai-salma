@@ -87,12 +87,16 @@ export default function App() {
   const [choice, setChoice] = useState(null)
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 15000)
+    const timer = setInterval(() => {
+      setNow(new Date())
+    }, 15000)
+
     return () => clearInterval(timer)
   }, [])
 
   useEffect(() => {
     document.body.style.overflow = choice ? 'hidden' : ''
+
     return () => {
       document.body.style.overflow = ''
     }
@@ -112,7 +116,8 @@ export default function App() {
       <main className="welcome welcome-new">
         <Clouds />
 
-        <div className="welcome-brand">
+        <div className="welcome-cloud-card">
+
           <div className="welcome-avatar">
             <Img
               file="avaama.png"
@@ -120,11 +125,13 @@ export default function App() {
             />
           </div>
 
-          <h1>Kedai Salma ♡</h1>
-        </div>
+          <h1 className="welcome-title">
+            Kedai Salma ♡
+          </h1>
 
-        <div className="welcome-cloud-card">
-          <p className="welcome-peep">peep, peep! ♡</p>
+          <p className="welcome-peep">
+            peep, peep! ♡
+          </p>
 
           <p className="welcome-description">
             Di tengah pencarian aplikasi premium kamu,
@@ -143,6 +150,7 @@ export default function App() {
           <button onClick={enterShop}>
             Buka Kedai →
           </button>
+
         </div>
 
         <p className="welcome-bottom">
@@ -156,7 +164,10 @@ export default function App() {
     <div className="page">
       <Clouds />
 
-      <nav className="bottom-nav" aria-label="Navigasi utama">
+      <nav
+        className="bottom-nav"
+        aria-label="Navigasi utama"
+      >
         {MENU.map(([id, label, icon]) => (
           <a key={id} href={`#${id}`}>
             <Icon name={icon} />
@@ -181,6 +192,7 @@ export default function App() {
         </div>
 
         <h1>Kedai Salma</h1>
+
         <p className="bio">{BIO}</p>
 
         <p className={`status ${open ? 'open' : 'closed'}`}>
@@ -188,14 +200,20 @@ export default function App() {
         </p>
 
         {!open && (
-          <p>We will be available again at 07.00 WIB.</p>
+          <p>
+            We will be available again at 07.00 WIB.
+          </p>
         )}
       </header>
 
       {voucher && (
         <section className="promo-banner">
-          <span>DAILY PROMO · {voucher.day.toUpperCase()}</span>
+          <span>
+            DAILY PROMO · {voucher.day.toUpperCase()}
+          </span>
+
           <strong>{voucher.code}</strong>
+
           <p>
             Potongan {rupiah(VOUCHER_DISCOUNT)} untuk paket pilihan.
           </p>
@@ -211,11 +229,16 @@ export default function App() {
       />
 
       <Testimonials />
+
       <Loyalty />
+
       <Warranty />
+
       <Help />
 
-      <footer>Kedai Salma © 2027</footer>
+      <footer>
+        Kedai Salma © 2027
+      </footer>
 
       {showPromo && voucher && (
         <div
@@ -234,7 +257,9 @@ export default function App() {
             </button>
 
             <p>♡ SPECIAL DAILY PROMO ♡</p>
+
             <h2>Today's Voucher</h2>
+
             <strong>{voucher.code}</strong>
 
             <p>
