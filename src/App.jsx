@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import Catalog from './components/Catalog.jsx'
 import Checkout from './components/Checkout.jsx'
@@ -94,6 +93,25 @@ export default function App() {
     return () => clearInterval(timer)
   }, [])
 
+  // Welcome loading otomatis
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const currentDate = new Date()
+      const dailyVoucher = getDailyVoucher(currentDate)
+
+      setNow(currentDate)
+      setEntered(true)
+      setShowPromo(Boolean(dailyVoucher))
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'instant',
+      })
+    }, 2500)
+
+    return () => clearTimeout(timer)
+  }, [])
+
   useEffect(() => {
     document.body.style.overflow = choice ? 'hidden' : ''
 
@@ -105,19 +123,12 @@ export default function App() {
   const open = isOpen(now)
   const voucher = getDailyVoucher(now)
 
-  const enterShop = () => {
-    setEntered(true)
-    setShowPromo(Boolean(voucher))
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   if (!entered) {
     return (
       <main className="welcome welcome-new">
         <Clouds />
 
         <div className="welcome-cloud-card">
-
           <div className="welcome-avatar">
             <Img
               file="avaama.png"
@@ -147,10 +158,19 @@ export default function App() {
             Welcome to Kedai Salma ♡
           </p>
 
-          <button onClick={enterShop}>
-            Buka Kedai →
-          </button>
+          <div
+            className="welcome-loading"
+            role="status"
+            aria-label="Sedang menyiapkan Kedai Salma"
+          >
+            <div className="loading-squares">
+              {Array.from({ length: 8 }, (_, i) => (
+                <span key={i} style={{ animationDelay: `${i * 0.15}s` }} />
+              ))}
+            </div>
 
+            <p>Preparing your lovely experience...</p>
+          </div>
         </div>
 
         <p className="welcome-bottom">
@@ -163,18 +183,6 @@ export default function App() {
   return (
     <div className="page">
       <Clouds />
-
-      <nav
-        className="bottom-nav"
-        aria-label="Navigasi utama"
-      >
-        {MENU.map(([id, label, icon]) => (
-          <a key={id} href={`#${id}`}>
-            <Icon name={icon} />
-            <span>{label}</span>
-          </a>
-        ))}
-      </nav>
 
       <header id="profil" className="panel profile">
         <Img
@@ -205,6 +213,18 @@ export default function App() {
           </p>
         )}
       </header>
+
+      <nav
+        className="top-nav"
+        aria-label="Navigasi utama"
+      >
+        {MENU.map(([id, label, icon]) => (
+          <a key={id} href={`#${id}`}>
+            <Icon name={icon} />
+            <span>{label}</span>
+          </a>
+        ))}
+      </nav>
 
       {voucher && (
         <section className="promo-banner">
