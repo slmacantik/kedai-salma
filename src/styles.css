@@ -1044,3 +1044,19 @@ body:has(.welcome-new) {
   );
   background-attachment: fixed;
 }
+
+/* Hilangkan lapisan putih tambahan di Welcome */
+
+.welcome-brand,
+.welcome-cloud-card {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.welcome-cloud-card::before,
+.welcome-brand::before,
+.welcome-brand::after {
+  display: none !important;
+  content: none !important;
+}
