@@ -1,18 +1,21 @@
-import { OPEN_HOUR, CLOSE_HOUR, VOUCHERS, ADMIN_WA } from './data/config.js'
-export const rupiah = (n) => 'Rp' + n.toLocaleString('id-ID')
-export const asset = (f) => `${import.meta.env.BASE_URL}assets/${f}`
-export const waLink = (text = '') => `https://wa.me/${ADMIN_WA}` + (text ? `?text=${encodeURIComponent(text)}` : '')
-const wib = (date, opts) => new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jakarta', ...opts }).format(date)
-export const isOpen = (d) => { const h = Number(wib(d, { hour: '2-digit', hourCycle: 'h23' })); return h >= OPEN_HOUR && h < CLOSE_HOUR }
-export function voucherError(code, eligible, now) {
-  if (!eligible) return 'Paket ini tidak bisa memakai voucher.'
-  const day = Object.keys(VOUCHERS).find((k) => VOUCHERS[k][0] === code)
-  if (!day) return 'Kode voucher salah.'
-  if (day !== wib(now, { weekday: 'long' })) return `Kode ${code} hanya berlaku hari ${VOUCHERS[day][1]} (WIB).`
-  return ''
+export const ADMIN_WA = '62895622903587' // 0895622903587
+export const OPEN_HOUR = 7
+export const CLOSE_HOUR = 22
+export const TESTIMONI_URL = 'https://t.me/slmaarchive'
+export const BIO = 'ਏਓ :  “ OPUS. 212 ” — ℒady. The fastidious fairy behind the focal point shrewdly highlights her fragile highlights and the quiet'
+
+export const PAYMENTS = [
+{ id: 'DANA', label: 'DANA', number: '08 95 6183 45140' },
+{ id: 'ShopeePay', label: 'ShopeePay (SPay)', number: '08 95 62 29 03587' },
+{ id: 'GoPay', label: 'GoPay', number: '08 95 62 29 03587' },
+{ id: 'QRIS', label: 'QRIS' },
+]
+
+export const VOUCHER_DISCOUNT = 2000
+
+export const VOUCHERS = {
+Monday: ['SALMA2K', 'Senin'],
+Wednesday: ['CLOUD2K', 'Rabu'],
+Friday: ['FAKIH2K', 'Jumat'],
+Sunday: ['SWEET2K', 'Minggu'],
 }
-export function orderId(d) {
-  const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(d).replaceAll('-', '')
-  return `KS-${ymd}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`
-}
-export const tanggal = (d) => new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'long', timeStyle: 'short' }).format(d) + ' WIB'
