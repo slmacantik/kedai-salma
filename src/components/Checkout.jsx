@@ -28,6 +28,27 @@ const FIELDS = [
   ['catatan', 'Catatan', 'Catatan untuk admin']
 ]
 
+const SCREENSHOT_PRODUCTS = [
+  'Netflix',
+  'Disney+',
+  'HBO Max',
+  'Spotify',
+  'Loklok',
+  'WeTV',
+  'YouTube',
+  'CapCut',
+  'iQIYI',
+  'Prime Video',
+  'Vidio Platinum',
+  'VIU',
+  'GPT Plus',
+  'Youku',
+  'Bstation'
+]
+
+const PICSART_RENEWAL_NOTE =
+  'Menggunakan sistem renewal, jadi akun akan diperbarui dengan akun baru secara berkala sesuai jadwal sistem. Tenang, pergantian akun bukan setiap hari, ya! Admin akan menginformasikan jika ada pergantian akun.'
+
 export default function Checkout({ choice, setChoice, now }) {
   const [data, setData] = useState(EMPTY)
   const [qty, setQty] = useState(1)
@@ -71,6 +92,12 @@ export default function Checkout({ choice, setChoice, now }) {
   const discount = active ? VOUCHER_DISCOUNT : 0
   const total = subtotal - discount
   const method = PAYMENTS.find((x) => x.id === pay)
+
+  const showScreenshotNote = SCREENSHOT_PRODUCTS.includes(product.name)
+
+  const showPicsartRenewalNote =
+    product.name === 'PicsArt' &&
+    plan.name === 'PRIVATE — RENEWAL'
 
   const set = (k) => (e) =>
     setData((old) => ({
@@ -213,10 +240,28 @@ export default function Checkout({ choice, setChoice, now }) {
               <strong>{product.name}</strong>
             </div>
 
-            <p className="warranty-note">
-              Wajib kirim screenshot bukti login setelah berhasil masuk.
-              Tidak ada screenshot bukti login = tidak ada garansi.
-            </p>
+            {showScreenshotNote && (
+              <p className="warranty-note">
+                Wajib kirim screenshot bukti login setelah berhasil masuk.
+                Tidak ada screenshot bukti login = tidak ada garansi.
+              </p>
+            )}
+
+            {product.notes?.length > 0 && (
+              <div className="product-notes">
+                <strong>Catatan produk</strong>
+                {product.notes.map((note, i) => (
+                  <p key={i}>{note}</p>
+                ))}
+              </div>
+            )}
+
+            {showPicsartRenewalNote && (
+              <div className="product-notes">
+                <strong>Informasi Renewal</strong>
+                <p>{PICSART_RENEWAL_NOTE}</p>
+              </div>
+            )}
 
             <label>
               Paket
