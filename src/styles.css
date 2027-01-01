@@ -34,8 +34,8 @@ body {
     90deg,
     transparent 0,
     transparent 17px,
-    #ffffff 17px,
-    #ffffff 18px,
+    #fff 17px,
+    #fff 18px,
     transparent 18px,
     transparent 36px
   );
@@ -124,9 +124,7 @@ header {
   scroll-margin-top: 20px;
 }
 
-/* ================================
-   BACKGROUND DAN AWAN
-================================ */
+/* BACKGROUND DAN AWAN */
 
 .sky {
   position: fixed;
@@ -198,9 +196,7 @@ header {
   transform: scale(.7);
 }
 
-/* ================================
-   WELCOME SCREEN
-================================ */
+/* WELCOME */
 
 .welcome {
   min-height: 100vh;
@@ -223,46 +219,52 @@ header {
   gap: 18px;
   background: transparent;
   overflow: hidden;
-}
-
-.welcome-new .sky {
-  z-index: 0;
-}
-
-.welcome-cloud-card {
-  position: relative;
   isolation: isolate;
-  z-index: 1;
-  width: min(100%, 370px);
-  padding: 30px 25px 28px;
-  text-align: center;
 }
 
-/* Kartu putih berbentuk awan */
+/* SATU KARTU PUTIH UNTUK PROFIL DAN TULISAN WELCOME */
 
-.welcome-cloud-card::before {
+.welcome-new::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 35px 0 18px;
+  width: min(310px, calc(100% - 64px));
+  height: min(490px, calc(100svh - 120px));
+  min-height: 400px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   background: #fff;
-  border-radius: 38px;
+  border-radius: 48px;
   box-shadow:
-    0 -20px 0 -4px #fff,
-    35px -12px 0 -3px #fff,
-    -35px -12px 0 -3px #fff,
-    20px 12px 0 0 #fff,
-    -20px 12px 0 0 #fff,
+    0 -20px 0 -5px #fff,
+    35px -12px 0 -5px #fff,
+    -35px -12px 0 -5px #fff,
+    20px 12px 0 -2px #fff,
+    -20px 12px 0 -2px #fff,
     0 12px 30px #789dc522;
+  pointer-events: none;
 }
 
-/* Foto profil menyatu dengan kartu */
+.welcome-new .sky {
+  z-index: -2;
+}
+
+/* PROFIL DI DALAM KARTU */
+
+.welcome-brand {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 310px);
+  text-align: center;
+  margin: 0;
+}
 
 .welcome-avatar {
   width: 100px;
   height: 100px;
   padding: 4px;
-  margin: 0 auto 12px;
+  margin: 0 auto 10px;
   border-radius: 50%;
   background: #eaf3fc;
   border: 4px solid white;
@@ -278,33 +280,43 @@ header {
   border-radius: 50%;
 }
 
-.welcome-brand {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-}
-
 .welcome-brand h1 {
   color: #54799f;
-  font-size: 29px;
+  font-size: 27px;
   font-weight: 800;
-  margin: 5px 0 15px;
+  margin: 5px 0 0;
   letter-spacing: -.5px;
+}
+
+/* ISI KARTU */
+
+.welcome-cloud-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 310px);
+  padding: 0 22px 8px;
+  margin: 0;
+  text-align: center;
+  background: transparent;
+}
+
+.welcome-cloud-card::before {
+  content: none;
 }
 
 .welcome-peep {
   color: #79a3ce;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 800;
   letter-spacing: .5px;
-  margin: 0 0 17px;
+  margin: 0 0 13px;
 }
 
 .welcome-description {
-  max-width: 310px;
-  margin: 0 auto 16px;
+  max-width: 270px;
+  margin: 0 auto 14px;
   color: #637b95;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.8;
 }
 
@@ -313,27 +325,27 @@ header {
   background: #e7f1fc;
   color: #648bb5;
   border-radius: 25px;
-  padding: 9px 13px;
-  margin: 0 auto 17px;
-  font-size: 12px;
+  padding: 8px 12px;
+  margin: 0 auto 14px;
+  font-size: 11px;
   line-height: 1.6;
   font-weight: 700;
 }
 
 .welcome-sign {
   color: #7197bd;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
-  margin: 0 0 18px;
+  margin: 0 0 16px;
 }
 
 .welcome-cloud-card button {
-  width: min(100%, 230px);
-  padding: 14px 18px;
+  width: min(100%, 220px);
+  padding: 13px 18px;
   border-radius: 40px;
   background: #8eb5dc;
   color: white;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   box-shadow: 0 4px 0 #739bc3;
   transition: .2s ease;
@@ -358,9 +370,7 @@ header {
   margin: 0;
 }
 
-/* ================================
-   KONTEN UTAMA
-================================ */
+/* KONTEN UTAMA */
 
 .page {
   max-width: 900px;
@@ -381,9 +391,7 @@ header {
   text-align: center;
 }
 
-/* ================================
-   PROFIL HOME
-================================ */
+/* PROFIL HOME */
 
 .profile {
   text-align: center;
@@ -450,9 +458,7 @@ header {
   background: #fbeaea;
 }
 
-/* ================================
-   NAVIGASI BAWAH
-================================ */
+/* NAVIGASI BAWAH */
 
 .bottom-nav {
   position: fixed !important;
@@ -503,9 +509,7 @@ header {
   color: var(--blue);
 }
 
-/* ================================
-   PROMO VOUCHER
-================================ */
+/* PROMO VOUCHER */
 
 .promo-banner {
   background: #ffffffed;
@@ -579,9 +583,7 @@ header {
   font-size: 24px;
 }
 
-/* ================================
-   KATALOG
-================================ */
+/* KATALOG */
 
 #katalog > h2 {
   margin: 25px 0 14px;
@@ -640,9 +642,7 @@ header {
   text-align: left;
 }
 
-/* ================================
-   MODAL CHECKOUT
-================================ */
+/* MODAL CHECKOUT */
 
 .order-modal-backdrop {
   position: fixed;
@@ -899,9 +899,7 @@ fieldset legend {
   margin-top: 15px;
 }
 
-/* ================================
-   GARANSI DAN BANTUAN
-================================ */
+/* GARANSI DAN BANTUAN */
 
 .warranty-section {
   scroll-margin-top: 18px;
@@ -927,9 +925,7 @@ fieldset legend {
   line-height: 1.6;
 }
 
-/* ================================
-   LOYALTY DAN FOOTER
-================================ */
+/* LOYALTY DAN FOOTER */
 
 .loyalty {
   width: min(100%, 430px);
@@ -956,9 +952,7 @@ footer {
   padding: 25px 10px 15px;
 }
 
-/* ================================
-   RESPONSIVE
-================================ */
+/* RESPONSIVE */
 
 @media (min-width: 650px) {
   .grid {
@@ -994,13 +988,22 @@ footer {
   }
 
   .welcome-new {
-    padding: 25px 17px;
-    gap: 12px;
+    padding: 20px 12px;
+    gap: 13px;
+  }
+
+  .welcome-new::before {
+    width: min(290px, calc(100% - 56px));
+    height: min(470px, calc(100svh - 100px));
+  }
+
+  .welcome-brand {
+    width: min(100%, 290px);
   }
 
   .welcome-cloud-card {
-    width: min(100%, 340px);
-    padding: 25px 20px;
+    width: min(100%, 290px);
+    padding: 0 18px 5px;
   }
 
   .welcome-avatar {
@@ -1009,23 +1012,23 @@ footer {
   }
 
   .welcome-brand h1 {
-    font-size: 26px;
+    font-size: 25px;
   }
 
   .welcome-description {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .welcome-peep {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .welcome-sign {
-    font-size: 14px;
+    font-size: 13px;
   }
 }
 
-/* Background welcome tetap sama dengan Home */
+/* BACKGROUND TETAP */
 
 body:has(.welcome-new) {
   padding-bottom: 0;
@@ -1034,8 +1037,8 @@ body:has(.welcome-new) {
     90deg,
     transparent 0,
     transparent 17px,
-    #ffffff 17px,
-    #ffffff 18px,
+    #fff 17px,
+    #fff 18px,
     transparent 18px,
     transparent 36px
   );
