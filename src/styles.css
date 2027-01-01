@@ -216,33 +216,45 @@ header {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 18px;
+  gap: 0;
   background: transparent;
   overflow: hidden;
   isolation: isolate;
 }
 
-/* SATU KARTU PUTIH UNTUK PROFIL DAN TULISAN WELCOME */
+/* KARTU AWAN UTAMA */
 
 .welcome-new::before {
   content: "";
   position: absolute;
   z-index: -1;
-  width: min(310px, calc(100% - 64px));
-  height: min(490px, calc(100svh - 120px));
-  min-height: 400px;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  width: min(310px, calc(100% - 64px));
+  height: min(510px, calc(100svh - 90px));
+  min-height: 430px;
   background: #fff;
-  border-radius: 48px;
-  box-shadow:
-    0 -20px 0 -5px #fff,
-    35px -12px 0 -5px #fff,
-    -35px -12px 0 -5px #fff,
-    20px 12px 0 -2px #fff,
-    -20px 12px 0 -2px #fff,
-    0 12px 30px #789dc522;
+  border-radius: 45px;
+  box-shadow: 0 12px 30px #789dc522;
+  pointer-events: none;
+}
+
+/* LAPISAN AWAN DI ATAS KARTU */
+
+.welcome-new::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(50% - min(255px, (100svh - 90px) / 2));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(310px, calc(100% - 64px));
+  height: 45px;
+  background:
+    radial-gradient(circle at 22% 65%, #fff 0 24px, transparent 25px),
+    radial-gradient(circle at 48% 35%, #fff 0 34px, transparent 35px),
+    radial-gradient(circle at 75% 60%, #fff 0 27px, transparent 28px);
   pointer-events: none;
 }
 
@@ -250,7 +262,7 @@ header {
   z-index: -2;
 }
 
-/* PROFIL DI DALAM KARTU */
+/* PROFIL */
 
 .welcome-brand {
   position: relative;
@@ -258,6 +270,10 @@ header {
   width: min(100%, 310px);
   text-align: center;
   margin: 0;
+  padding-top: 22px;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
 }
 
 .welcome-avatar {
@@ -284,24 +300,28 @@ header {
   color: #54799f;
   font-size: 27px;
   font-weight: 800;
-  margin: 5px 0 0;
+  margin: 5px 0 18px;
   letter-spacing: -.5px;
 }
 
-/* ISI KARTU */
+/* ISI WELCOME */
 
 .welcome-cloud-card {
   position: relative;
   z-index: 1;
   width: min(100%, 310px);
-  padding: 0 22px 8px;
+  padding: 0 22px 22px;
   margin: 0;
   text-align: center;
-  background: transparent;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
 }
 
-.welcome-cloud-card::before {
-  content: none;
+.welcome-cloud-card::before,
+.welcome-cloud-card::after {
+  content: none !important;
+  display: none !important;
 }
 
 .welcome-peep {
@@ -367,7 +387,7 @@ header {
   color: #8ba9c8;
   font-size: 12px;
   letter-spacing: .5px;
-  margin: 0;
+  margin: 12px 0 0;
 }
 
 /* KONTEN UTAMA */
@@ -989,12 +1009,11 @@ footer {
 
   .welcome-new {
     padding: 20px 12px;
-    gap: 13px;
   }
 
   .welcome-new::before {
     width: min(290px, calc(100% - 56px));
-    height: min(470px, calc(100svh - 100px));
+    height: min(490px, calc(100svh - 70px));
   }
 
   .welcome-brand {
@@ -1003,7 +1022,7 @@ footer {
 
   .welcome-cloud-card {
     width: min(100%, 290px);
-    padding: 0 18px 5px;
+    padding: 0 18px 18px;
   }
 
   .welcome-avatar {
@@ -1028,7 +1047,7 @@ footer {
   }
 }
 
-/* BACKGROUND TETAP */
+/* BACKGROUND WELCOME */
 
 body:has(.welcome-new) {
   padding-bottom: 0;
@@ -1043,20 +1062,4 @@ body:has(.welcome-new) {
     transparent 36px
   );
   background-attachment: fixed;
-}
-
-/* Hilangkan lapisan putih tambahan di Welcome */
-
-.welcome-brand,
-.welcome-cloud-card {
-  background: transparent !important;
-  box-shadow: none !important;
-  border: none !important;
-}
-
-.welcome-cloud-card::before,
-.welcome-brand::before,
-.welcome-brand::after {
-  display: none !important;
-  content: none !important;
 }
